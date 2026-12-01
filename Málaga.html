@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Málaga in famiglia · 24–30 dicembre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light dark;
+  --bg1:#E4EAFF; --bg2:#F1E7FA; --bg3:#FDEBE3;
+  --strip:rgba(232,236,255,.93);
+  --surface:#FFFFFF; --surface2:#F5F2FF;
+  --text:#2B2754; --muted:#6B688F;
+  --primary:#5B4B9E; --primary-ink:#FFFFFF;
+  --peach:#C9603A; --peach-bg:#FDE5DA;
+  --lilac-bg:#E7E0FB; --sky-bg:#DCEAFE; --mint-bg:#D6F0E3; --sun-bg:#FFF0C4;
+  --rain:#2F5FA8; --rain-bg:#DDEBFF;
+  --line:rgba(91,75,158,.15);
+  --shadow:0 10px 28px rgba(91,75,158,.13);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg1:#171532; --bg2:#1D1A3E; --bg3:#2A1E3A;
+    --strip:rgba(23,21,50,.93);
+    --surface:#27234A; --surface2:#2F2A58;
+    --text:#EEEBFF; --muted:#A9A5CF;
+    --primary:#8A78E0; --primary-ink:#FFFFFF;
+    --peach:#F4A27F; --peach-bg:#4A2F3F;
+    --lilac-bg:#3A3470; --sky-bg:#27406B; --mint-bg:#244B45; --sun-bg:#4C4326;
+    --rain:#9CC2FF; --rain-bg:#243F6B;
+    --line:rgba(190,180,255,.18);
+    --shadow:0 10px 28px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg1:#171532; --bg2:#1D1A3E; --bg3:#2A1E3A;
+  --strip:rgba(23,21,50,.93);
+  --surface:#27234A; --surface2:#2F2A58;
+  --text:#EEEBFF; --muted:#A9A5CF;
+  --primary:#8A78E0; --primary-ink:#FFFFFF;
+  --peach:#F4A27F; --peach-bg:#4A2F3F;
+  --lilac-bg:#3A3470; --sky-bg:#27406B; --mint-bg:#244B45; --sun-bg:#4C4326;
+  --rain:#9CC2FF; --rain-bg:#243F6B;
+  --line:rgba(190,180,255,.18);
+  --shadow:0 10px 28px rgba(0,0,0,.35);
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px);-webkit-text-size-adjust:100%}
+html,body{height:auto}
+body{
+  margin:0;min-height:100vh;
+  font-family:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--text);font-size:15px;line-height:1.5;
+  background-color:var(--bg1);
+  background-image:linear-gradient(165deg,var(--bg1) 0%,var(--bg2) 55%,var(--bg3) 100%);
+  background-attachment:fixed;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--strip);z-index:10}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:10px}
+.app{max-width:480px;margin:0 auto;padding:18px 16px 140px}
+@media (min-width:700px){
+  body{padding:28px 0}
+  .app{background:color-mix(in srgb,var(--surface) 40%,transparent);border-radius:44px;box-shadow:var(--shadow);padding:24px 20px 140px}
+}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+
+/* header */
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.top h1{font-size:30px;line-height:1.12;font-weight:600;letter-spacing:-.01em}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--muted);box-shadow:0 2px 8px rgba(91,75,158,.08)}
+.theme{width:42px;height:42px;border-radius:50%;background:var(--surface);box-shadow:0 2px 10px rgba(91,75,158,.12);display:grid;place-items:center;font-size:18px;flex:none}
+.hero{border-radius:28px;overflow:hidden;box-shadow:var(--shadow);height:150px;margin-bottom:16px;background:var(--sky-bg)}
+.hero svg,.banner svg{display:block;width:100%;height:100%}
+.search{display:flex;align-items:center;gap:10px;background:var(--surface);border-radius:16px;padding:0 14px;height:46px;margin-bottom:14px;box-shadow:0 2px 10px rgba(91,75,158,.08)}
+.search svg{flex:none;color:var(--muted)}
+.search input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:14px;color:var(--text);outline:none;height:100%}
+.search input::placeholder{color:var(--muted)}
+.search:focus-within{outline:3px solid var(--primary)}
+
+/* day strip */
+.strip{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--strip);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin:0 -16px 16px;padding:8px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.day{flex:none;width:56px;padding:8px 0 9px;border-radius:18px;background:var(--surface);display:flex;flex-direction:column;align-items:center;gap:0;position:relative;box-shadow:0 2px 8px rgba(91,75,158,.08);transition:background .2s,color .2s}
+.day small{font-size:11.5px;color:var(--muted);line-height:1.3}
+.day b{font-size:19px;font-weight:600;line-height:1.25}
+.day i{position:absolute;top:6px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--peach)}
+.day[aria-current="true"]{background:var(--primary);color:var(--primary-ink)}
+.day[aria-current="true"] small{color:rgba(255,255,255,.8)}
+.day[aria-current="true"] i{background:#FFC9AE}
+
+/* day panel */
+.banner{border-radius:28px;overflow:hidden;height:130px;box-shadow:var(--shadow)}
+.dtitle{margin:18px 2px 6px;font-size:23px;line-height:1.25;font-weight:600}
+.dsub{color:var(--muted);font-size:14px;margin:0 2px 12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 2px 14px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:12px;color:var(--muted);background:transparent}
+.chip.hot{border-color:transparent;background:var(--peach-bg);color:var(--peach);font-weight:500}
+.alert{background:var(--peach-bg);border-radius:22px;padding:14px 16px;margin-bottom:18px;display:flex;gap:12px}
+.alert .ic{font-size:22px;line-height:1.2}
+.alert b{display:block;font-weight:600;font-size:14px;margin-bottom:2px}
+.alert p{font-size:13.5px;color:var(--text);opacity:.9}
+.alert.rain{background:var(--rain-bg)}
+.raintag{display:flex;align-items:center;gap:8px;background:var(--rain-bg);color:var(--rain);border-radius:16px;padding:10px 14px;font-size:13px;font-weight:500;margin-bottom:14px}
+
+/* timeline */
+.tl{position:relative;padding-left:0}
+.stop{display:grid;grid-template-columns:48px 1fr;gap:10px;position:relative}
+.stop+.stop{margin-top:12px}
+.time{padding-top:15px;font-size:12.5px;font-weight:500;color:var(--muted);text-align:right;position:relative}
+.stop::before{content:"";position:absolute;left:52px;top:40px;bottom:-12px;width:2px;background:var(--line)}
+.stop:last-child::before{display:none}
+.card{background:var(--surface);border-radius:22px;box-shadow:0 4px 16px rgba(91,75,158,.09);overflow:hidden}
+.card.israin{background:linear-gradient(180deg,var(--rain-bg),var(--surface) 75%)}
+.head{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 12px 12px 12px}
+.tile{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:23px;flex:none}
+.tile.peach{background:var(--peach-bg)}.tile.lilac{background:var(--lilac-bg)}.tile.sky{background:var(--sky-bg)}.tile.mint{background:var(--mint-bg)}.tile.sun{background:var(--sun-bg)}
+.htxt{flex:1;min-width:0}
+.htxt h3{font-size:15px;line-height:1.3;font-weight:600}
+.htxt p{font-size:12.5px;color:var(--muted);line-height:1.4;margin-top:2px}
+.chev{flex:none;width:28px;height:28px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;transition:transform .2s}
+.head[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 12px 70px}
+.tag{font-size:11.5px;font-weight:500;padding:2px 9px;border-radius:999px;line-height:1.6}
+.tag.book{background:var(--peach-bg);color:var(--peach)}
+.tag.ticket{background:var(--lilac-bg);color:var(--primary)}
+.tag.check{background:var(--sun-bg);color:var(--text)}
+.tag.baby{background:var(--mint-bg);color:var(--text)}
+.tag.free{background:var(--sky-bg);color:var(--text)}
+.more{padding:0 16px 16px;border-top:1px solid var(--line);margin:0 0 0 0}
+.more[hidden]{display:none}
+.more>*{margin-top:12px}
+.more p{font-size:13.5px}
+.notes li{position:relative;padding-left:16px;font-size:13.5px;margin-top:6px}
+.notes li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--primary);opacity:.55}
+.box{border-radius:16px;padding:10px 12px;font-size:13px}
+.box b{display:block;font-weight:600;font-size:12.5px;margin-bottom:2px}
+.box.b-rain{background:var(--rain-bg);color:var(--text)}
+.box.b-rain b{color:var(--rain)}
+.box.b-alt{background:var(--sun-bg)}
+.box.b-orig{background:var(--surface2);color:var(--muted)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:9px 18px;font-size:13.5px;font-weight:500;text-decoration:none;background:var(--primary);color:var(--primary-ink)}
+.btn.ghost{background:var(--surface2);color:var(--text)}
+.btn.on{background:var(--mint-bg);color:var(--text)}
+.stop.done .htxt h3{text-decoration:line-through;text-decoration-color:var(--muted)}
+.stop.done .card{opacity:.7}
+
+/* cards pages */
+.sec{margin:6px 2px 10px;font-size:17px;font-weight:600}
+.panel{background:var(--surface);border-radius:24px;padding:16px;box-shadow:0 4px 16px rgba(91,75,158,.09);margin-bottom:14px}
+.panel h3{font-size:15px;font-weight:600;margin-bottom:6px}
+.panel p,.panel li{font-size:13.5px}
+.panel li{margin-top:8px;position:relative;padding-left:16px}
+.panel li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--primary);opacity:.55}
+.lead{color:var(--muted);font-size:13.5px;margin:0 2px 16px}
+.todo{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.todo:first-of-type{border-top:0}
+.chk{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--primary);display:grid;place-items:center;margin-top:1px;color:transparent;background:transparent}
+.todo.done .chk{background:var(--primary);color:var(--primary-ink)}
+.todo.done .tt{text-decoration:line-through;color:var(--muted)}
+.todo .tt{font-weight:500;font-size:14px;line-height:1.35}
+.todo .ww{font-size:12.5px;color:var(--muted);margin-top:2px}
+.todo .go{font-size:12px;color:var(--primary);font-weight:500;text-decoration:underline;text-underline-offset:3px;margin-top:3px;display:inline-block}
+.cal{display:grid;grid-template-columns:44px 1fr;gap:4px 12px;align-items:start}
+.cal b{font-weight:600}
+.cal span{font-size:13.5px}
+.res{display:flex;flex-direction:column;gap:10px}
+.rbtn{width:100%;text-align:left;background:var(--surface);border-radius:18px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 3px 12px rgba(91,75,158,.08)}
+.rbtn small{display:block;color:var(--muted);font-size:12px}
+.empty{text-align:center;color:var(--muted);padding:26px 10px;font-size:14px}
+
+/* nav */
+.nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(480px,100%);z-index:20;background:var(--surface);border-radius:28px 28px 0 0;box-shadow:0 -8px 30px rgba(91,75,158,.16);display:grid;grid-template-columns:1fr 1fr 78px 1fr 1fr;align-items:center;padding:10px 6px calc(10px + env(safe-area-inset-bottom,0px))}
+.nav button.it{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--muted);padding:4px 0}
+.nav button.it[aria-current="page"]{color:var(--primary);font-weight:600}
+.nav button.it svg{width:23px;height:23px}
+.fab{width:60px;height:60px;border-radius:50%;margin:-34px auto 0;background:var(--primary);color:var(--primary-ink);display:grid;place-items:center;box-shadow:0 10px 24px rgba(91,75,158,.45);border:5px solid var(--surface);transition:background .2s,transform .2s}
+.fab svg{width:25px;height:25px}
+.fab[aria-pressed="true"]{background:var(--rain);color:#fff;transform:scale(1.06)}
+.fab[aria-pressed="true"]{box-shadow:0 10px 24px rgba(47,95,168,.5)}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);background:var(--text);color:var(--bg1);border-radius:999px;padding:9px 18px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.notes-panel{margin-top:28px}
+.notes-panel textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--surface2);color:var(--text);font:inherit;font-size:14px;line-height:1.5;resize:vertical}
+.notes-panel textarea::placeholder{color:var(--muted)}
+.hint{font-size:12px;color:var(--muted);margin-top:6px}
+.day.has-note::after{content:"";position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:var(--primary)}
+.day[aria-current="true"].has-note::after{background:#fff}
+.foot{font-size:12px;color:var(--muted);text-align:center;margin:22px 10px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<nav class="nav" aria-label="Navigazione principale">
+  <button class="it" data-a="tab" data-v="days" id="n-days"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="4"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Itinerario</button>
+  <button class="it" data-a="tab" data-v="prenota" id="n-prenota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 0 0 4v0a2 2 0 0 1 0 4v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1a2 2 0 0 1 0-4v0a2 2 0 0 0 0-4V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2z" transform="translate(0 -1)"/><path d="M14 6v12" stroke-dasharray="2 2.4"/></svg>Prenota</button>
+  <div><button class="fab" id="fab" data-a="rain" aria-pressed="false" aria-label="Piano pioggia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6.5a2 2 0 0 1-4 0"/><path d="M12 3v0"/></svg></button></div>
+  <button class="it" data-a="tab" data-v="piccola" id="n-piccola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14c1 1.6 2.2 2.3 3.5 2.3s2.5-.7 3.5-2.3"/><circle cx="9.3" cy="10" r=".6" fill="currentColor"/><circle cx="14.7" cy="10" r=".6" fill="currentColor"/><path d="M12 3.5c.6 1 1.6 1.4 2.4 1.2"/></svg>Piccola</button>
+  <button class="it" data-a="tab" data-v="info" id="n-info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></svg>Info</button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------- Illustrazioni ---------- */
+const cloud=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity=".93"><ellipse cx="0" cy="0" rx="26" ry="9"/><ellipse cx="-12" cy="-8" rx="14" ry="10"/><ellipse cx="9" cy="-11" rx="16" ry="12"/></g>`;
+const sun=(x,y,r=18)=>`<circle cx="${x}" cy="${y}" r="${r*1.9}" fill="#FFD9A8" opacity=".5"/><circle cx="${x}" cy="${y}" r="${r}" fill="#FFB877"/>`;
+const palm=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 C2 -20 -2 -40 4 -58" stroke="#8A6A5A" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#5FAE86"><ellipse cx="-14" cy="-60" rx="16" ry="5" transform="rotate(-25 -14 -60)"/><ellipse cx="22" cy="-60" rx="16" ry="5" transform="rotate(25 22 -60)"/><ellipse cx="-8" cy="-70" rx="14" ry="5" transform="rotate(-70 -8 -70)"/><ellipse cx="16" cy="-70" rx="14" ry="5" transform="rotate(70 16 -70)"/><ellipse cx="4" cy="-74" rx="5" ry="14"/></g></g>`;
+const sea=(y,c="#7FB0E6")=>`<path d="M0 ${y} Q30 ${y-6} 60 ${y} T120 ${y} T180 ${y} T240 ${y} T300 ${y} T360 ${y} V150 H0Z" fill="${c}"/><path d="M0 ${y+14} Q30 ${y+8} 60 ${y+14} T120 ${y+14} T180 ${y+14} T240 ${y+14} T300 ${y+14} T360 ${y+14} V150 H0Z" fill="#6A9ADB" opacity=".55"/>`;
+const tree=(x,y,r,c="#6DBB91")=>`<rect x="${x-2}" y="${y}" width="4" height="${r}" rx="2" fill="#8A6A5A"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+function bld(list,base){return list.map(([x,w,h,c])=>`<rect x="${x}" y="${base-h}" width="${w}" height="${h}" rx="3" fill="${c}"/>`+Array.from({length:Math.floor(h/14)},(_,i)=>`<rect x="${x+w/2-3}" y="${base-h+8+i*14}" width="6" height="5" rx="1.5" fill="#fff" opacity=".55"/>`).join("")).join("")}
+function scene(kind,id){
+  const sky=(a,b)=>`<defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="360" height="150" fill="url(#g${id})"/>`;
+  let s="";
+  if(kind==="city"){
+    s=sky("#B9C6F5","#FBD3C4")+sun(255,96,17)+cloud(60,34,1)+cloud(190,24,.8)
+     +bld([[10,34,70,"#E8B7C0"],[48,26,95,"#D69FB4"],[78,40,60,"#EDC3BE"],[122,30,84,"#CFA4C4"],[156,44,64,"#E8B7C0"],[208,30,100,"#D69FB4"],[242,38,70,"#EDC3BE"],[284,28,88,"#CFA4C4"],[316,40,64,"#E8B7C0"]],150)
+     +`<path d="M0 36 Q90 78 180 38 T360 40" stroke="#fff" stroke-opacity=".6" stroke-width="1.4" fill="none"/>`
+     +Array.from({length:14},(_,i)=>{const x=i*27.5+6;const y=36+Math.sin((i/13)*Math.PI*2)*(i%2?4:9)+ (x<180?Math.sin(x/180*Math.PI)*22:Math.sin((x-180)/180*Math.PI)*0);return `<circle cx="${x}" cy="${y+ (x<180? 0:0)}" r="2.6" fill="#FFE08A"/>`}).join("");
+  }else if(kind==="beach"){
+    s=sky("#BFD9FA","#FFF1DE")+sun(285,40,17)+cloud(70,36,1.1)+cloud(200,60,.7)+sea(88)
+     +`<path d="M0 118 Q90 104 180 116 T360 110 V150 H0Z" fill="#F6DDB8"/>`+palm(52,130,1.05)+palm(300,134,.8)
+     +`<g transform="translate(180 122)"><path d="M-20 0 h40 l-5 -14 h-30z" fill="#EBC9A0"/><path d="M0 -14 v-12" stroke="#E58F7B" stroke-width="2"/><path d="M0 -26 l14 5 -14 4z" fill="#E58F7B"/></g>`;
+  }else if(kind==="castle"||kind==="hero"){
+    s=sky("#BFD6FA","#FCE0D2")+sun(60,42,16)+cloud(150,30,1)+cloud(300,52,.8)
+     +`<path d="M0 100 Q120 62 250 92 T360 88 V150 H0Z" fill="#EBC9A8"/>`
+     +`<g fill="#E39F88"><rect x="150" y="76" width="190" height="52"/>${Array.from({length:13},(_,i)=>`<rect x="${152+i*14.5}" y="70" width="8" height="8"/>`).join("")}<rect x="176" y="50" width="30" height="78"/><rect x="176" y="44" width="30" height="8"/><rect x="290" y="56" width="26" height="72"/><rect x="290" y="50" width="26" height="7"/></g>`
+     +`<g fill="#B96F67"><path d="M214 128v-26a10 10 0 0 1 20 0v26z"/><path d="M248 128v-20a8 8 0 0 1 16 0v20z"/><path d="M181 78v-8a5 5 0 0 1 10 0v8z"/><path d="M295 70v-8a4 4 0 0 1 8 0v8z"/></g>`
+     +`<ellipse cx="124" cy="104" rx="9" ry="26" fill="#5FAE86"/><ellipse cx="108" cy="114" rx="7" ry="20" fill="#7CC29B"/>`
+     +(kind==="hero"?sea(128)+`<g fill="#fff"><rect x="40" y="96" width="6" height="30"/><path d="M36 96 h14 l-7 -10z" fill="#E58F7B"/></g>`:`<rect y="128" width="360" height="22" fill="#F1D3B5"/>`);
+  }else if(kind==="zoo"){
+    s=sky("#A9B8F2","#F9DCCB")+cloud(60,40,1)+cloud(290,30,.8)
+     +`<path d="M0 118 Q80 84 170 112 T360 100 V150 H0Z" fill="#9CD3AE"/><path d="M0 134 Q120 112 230 130 T360 124 V150 H0Z" fill="#7CC29B"/>`
+     +`<g transform="translate(232 20)"><ellipse cx="0" cy="26" rx="30" ry="34" fill="#F29C86"/><path d="M-18 8 Q0 -4 18 8 L12 62 L-12 62z" fill="#8F7BDB" opacity=".9"/><path d="M-4 60 L-4 -6 M10 60 L10 -4" stroke="#fff" stroke-opacity=".35" stroke-width="4"/><path d="M-10 60 L-8 78 M10 60 L8 78" stroke="#6A5AA8" stroke-width="1.5"/><rect x="-10" y="78" width="20" height="13" rx="3" fill="#D9A27A"/></g>`
+     +palm(60,128,.95)+palm(318,130,.8)+tree(110,112,10,"#8BCFA2");
+  }else if(kind==="cave"){
+    s=sky("#B7C5F4","#FADBCB")+sun(300,40,15)+cloud(80,34,.9)+sea(104,"#7FB0E6")
+     +`<path d="M0 150 V70 Q40 46 100 62 Q160 40 220 60 Q270 54 300 80 V150z" fill="#B9A0D8"/>`
+     +`<path d="M104 150 V108 Q104 78 150 78 Q196 78 196 108 V150z" fill="#4B3F85"/>`
+     +Array.from({length:7},(_,i)=>`<path d="M${112+i*12} 82 l5 ${12+(i%3)*8} l5 -${12+(i%3)*8}z" fill="#C9B6EA"/>`).join("")
+     +`<path d="M0 126 Q90 118 180 126 T360 122 V150 H0Z" fill="#F6DDB8"/>`+palm(300,136,.7);
+  }else if(kind==="garden"){
+    s=sky("#C5DAF8","#FFF0DC")+sun(60,38,15)+cloud(200,32,1)
+     +`<path d="M0 100 Q100 70 200 98 T360 86 V150 H0Z" fill="#9CD3AE"/><path d="M0 126 Q140 102 260 122 T360 114 V150 H0Z" fill="#7CC29B"/>`
+     +tree(80,92,18,"#6DBB91")+tree(150,100,13,"#8BCFA2")+tree(290,90,20,"#5FAE86")
+     +`<ellipse cx="216" cy="132" rx="46" ry="9" fill="#8CC0EE"/>`
+     +[[40,130,"#F29C86"],[56,136,"#FFC27A"],[330,132,"#F29C86"],[310,138,"#B9A9F0"],[170,140,"#FFC27A"]].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="4" fill="${c}"/>`).join("");
+  }else if(kind==="plane"){
+    s=sky("#9FB4F0","#F8D5C8")+sun(70,100,20)+cloud(250,110,1.2)+cloud(110,40,1)+cloud(310,36,.7)
+     +`<path d="M0 138 Q90 120 180 134 T360 128 V150 H0Z" fill="#F4C7B5" opacity=".7"/>`
+     +`<g transform="translate(170 62) rotate(-12)"><path d="M-46 0 Q-10 -12 40 -4 Q56 0 40 6 Q-10 12 -46 0z" fill="#fff"/><path d="M-6 -2 L-26 -28 L-14 -28 L14 -2z" fill="#E6E0FB"/><path d="M-6 3 L-24 24 L-12 24 L14 3z" fill="#D5CCF3"/><path d="M-44 -2 L-52 -16 L-42 -16 L-30 -2z" fill="#E58F7B"/></g>`
+     +`<path d="M80 92 Q130 84 150 74" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" fill="none"/>`;
+  }
+  return `<svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">${s}</svg>`;
+}
+
+/* ---------- Dati ---------- */
+const mp=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q+" Málaga");
+const DAYS=[
+{d:24,wd:"Gio",title:"Arrivo e luci di Natale",sub:"Atterri alle 15:00: serata leggera tra le luci del centro.",scene:"city",hot:true,chips:["Vigilia · Nochebuena","Negozi chiusi presto"],
+ alert:{t:"Vigilia di Natale",p:"Molti negozi e ristoranti chiudono nel pomeriggio e la sera si cena in famiglia. Prenota la cena e fai la spesa essenziale appena arrivi: i supermercati hanno orario ridotto il 24 e di solito restano chiusi il 25."},
+ stops:[
+ {t:"15:00",c:"sky",i:"✈️",title:"Atterraggio e trasferimento in centro",sub:"Treno C1 fino a Centro-Alameda, poi 10 minuti a piedi.",
+  desc:"Dall’aeroporto la Cercanías C1 arriva a Málaga Centro-Alameda in circa 15 minuti, con partenze ogni ~20 minuti: scendi lì, è la stazione più vicina al tuo hotel (circa 8–10 minuti a piedi). Il taxi impiega 15–20 minuti e ti lascia davanti all’hotel.",
+  tags:[["ticket","Treno ≈ € 2 a testa"],["baby","Passeggino ok"]],
+  notes:["Biglietto in stazione o alle macchinette: la piccola di solito viaggia gratis sotto i 4 anni (verifica su renfe.com).","Il 24 gli orari possono essere ridotti nel tardo pomeriggio: controlla l’app Renfe.","Taxi: chiedi se hanno un seggiolino; non fare affidamento sulle esenzioni."],
+  alt:{t:"Se il treno ha ritardi",d:"Taxi dal piazzale arrivi (tariffa media 20–25 €, chiedi il prezzo prima) oppure bus aeroporto–centro."},map:"Aeropuerto de Málaga"},
+ {t:"16:30",c:"mint",i:"🛒",title:"Check-in e spesa d’emergenza",sub:"Acqua, latte, pappe e snack per il 25.",
+  desc:"Prima che chiudano: compra l’essenziale per la piccola e per il giorno di Natale, quando quasi tutto è chiuso. Chiedi in hotel la culla e il seggiolone.",
+  tags:[["book","Chiedi culla e seggiolone"],["check","Orari supermercati ridotti"]],
+  notes:["Supermercati: orario ridotto il 24, di solito chiusi il 25 dicembre. Fai scorta oggi.","Chiedi all’hotel se la colazione è servita anche il 25.","Il Mercado de Atarazanas, a 4 minuti a piedi dall’hotel, è un mercato mattutino: nel pomeriggio del 24 sarà chiuso, quindi cerca un supermercato aperto su Maps."],
+  alt:{t:"Se non trovi un supermercato aperto",d:"Cerca “supermercado” o “farmacia” su Maps con il filtro “aperto ora”; i minimarket di quartiere restano aperti più a lungo."},map:"supermercado centro"},
+ {t:"17:45",c:"sun",i:"🎄",title:"Calle Larios e Plaza de la Constitución",sub:"Le luci del centro al tramonto.",
+  desc:"Passeggiata sulla via pedonale più elegante della città, addobbata con circa 2,8 milioni di punti luce, fino alla Plaza de la Constitución e alla facciata della Cattedrale.",
+  tags:[["free","Gratis"],["baby","Folla: meglio il marsupio"],["check","Niente show luci il 24"]],
+  notes:["Lo spettacolo di luci Natividad de Luz NON si tiene il 24 e il 31 dicembre.","Dopo le 18 la via si riempie: tieni la piccola in braccio o nel marsupio."],
+  rain:{t:"Riposo in hotel e cena anticipata",sub:"La sera del 24 le alternative al coperto sono poche.",d:"Se piove, torna in hotel, cena presto e rimanda le luci a sabato 26 o domenica 27."},
+  alt:{t:"Se c’è troppa folla",d:"Spostati ai Jardines de Pedro Luis Alonso, qui vicino, più tranquilli."},map:"Calle Marqués de Larios"},
+ {t:"19:30",c:"peach",i:"🍽️",title:"Cena di Nochebuena (presto)",sub:"Tavolo prenotato: a quest’ora c’è ancora posto.",
+  desc:"Per una bimba di 18 mesi conviene cenare presto. Molti locali propongono menù fisso per la vigilia: chiedi prima se accettano bambini a quell’ora e se hanno il seggiolone.",
+  tags:[["book","Prenota subito"],["baby","Chiedi seggiolone"]],
+  notes:["La cucina in Spagna spesso riapre solo alle 20:30: meglio cercare locali che servano già alle 19:30.","Molti ristoranti sono chiusi del tutto la sera del 24: non rimandare la prenotazione."],
+  alt:{t:"Se non trovi tavolo",d:"Cena da asporto o con la spesa fatta nel pomeriggio; oppure tapas in un bar aperto (filtro “aperto ora” su Maps)."},map:"restaurante centro histórico"}
+ ]},
+{d:25,wd:"Ven",title:"Natale: sole, spiaggia e relax",sub:"Quasi tutto chiuso: giornata all’aperto, a ritmo della piccola.",scene:"beach",hot:true,chips:["Festa nazionale","Musei e monumenti chiusi"],
+ alert:{t:"25 dicembre: città quasi ferma",p:"Chiudono Alcazaba e Gibralfaro (verifica), musei, presepi e la maggior parte di negozi e supermercati. Restano aperti spiaggia, parchi e passeggiate, e qualche ristorante con prenotazione."},
+ stops:[
+ {t:"10:00",c:"sun",i:"☕",title:"Colazione lenta e Muelle Uno",sub:"Passeggiata sul porto, senza fretta.",
+  desc:"Colazione tranquilla, poi passeggiata al Muelle Uno, il molo pedonale tra il porto e il centro: spazio per far camminare la piccola e vista sul faro. Dal tuo hotel ci vogliono circa 10 minuti a piedi.",
+  tags:[["free","Gratis"],["baby","Passeggino perfetto"],["check","Negozi chiusi"]],
+  notes:["Il molo è piatto, senza barriere: ideale col passeggino.","Il 25 la ruota panoramica e i negozi possono essere chiusi: verifica sul posto."],
+  rain:{t:"Colazione lunga in hotel",sub:"Poi relax finché spiove.",d:"Il 25 con la pioggia le opzioni sono poche: colazione tranquilla, giochi in camera e uscita nelle schiarite."},
+  alt:{t:"Se fa troppo freddo/vento",d:"Anticipa il pranzo e passeggia solo nella tarda mattinata, quando c’è più sole."},map:"Muelle Uno"},
+ {t:"12:00",c:"sky",i:"🏖️",title:"Spiaggia della Malagueta",sub:"Sabbia, sole e castelli per la piccola.",
+  desc:"Dal tuo hotel sono circa 25 minuti a piedi lungo il porto, oppure pochi minuti in taxi. A dicembre il mare è fresco (circa 16 °C): niente bagno, ma sabbia, sole e il Paseo Marítimo per camminare.",
+  tags:[["free","Gratis"],["baby","Cappellino e crema"]],
+  notes:["Anche in inverno il sole è forte: crema e cappellino.","Porta uno strato in più: sul mare tira vento."],
+  rain:{t:"Rimanda la spiaggia a un’altra mattina",sub:"Il 25 resta poco di aperto al coperto.",d:"Se piove, sposta la passeggiata al pomeriggio o al 27/29, quando i musei sono aperti."},
+  alt:{t:"Se c’è vento forte",d:"Parque de Málaga, più riparato dagli alberi."},map:"Playa de la Malagueta"},
+ {t:"13:30",c:"peach",i:"🍤",title:"Pranzo di Natale a Pedregalejo",sub:"Pescaíto e tapas sul mare, se trovi aperto.",
+  desc:"Il quartiere marinaro di Pedregalejo è un po’ fuori: dal tuo hotel prendi un taxi (circa 10 minuti) o il bus EMT (verifica la linea sull’app). Ha tanti chiringuitos e ristoranti di pesce: il 25 solo alcuni aprono, quasi sempre su prenotazione.",
+  tags:[["book","Prenota"],["check","Verifica apertura"]],
+  notes:["Chiama o scrivi su WhatsApp al locale: molti sono chiusi il 25.","Nel pescaíto fritto attenzione alle lische: per la piccola meglio calamari o croquetas."],
+  alt:{t:"Se tutto è chiuso",d:"Pranzo con la spesa del 24, o hotel-ristorante: molti restano aperti a Natale."},map:"Pedregalejo restaurantes"},
+ {t:"15:00",c:"lilac",i:"😴",title:"Nanna in hotel",sub:"Pausa lunga per recuperare.",desc:"Pausa nel primo pomeriggio: per una bambina di 18 mesi è il momento giusto, prima delle luci serali.",tags:[["baby","Nanna"]],notes:[],map:null},
+ {t:"17:00",c:"mint",i:"🌳",title:"Parque de Málaga",sub:"Giardino tropicale in pieno centro.",
+  desc:"Lunga fascia di giardino con fontane, palme, uccelli e sentieri facili: la piccola può camminare libera.",
+  tags:[["free","Gratis"],["baby","Passeggino ok"]],
+  notes:["Aperto tutto il giorno, ombra e panchine ovunque.","In giornata ventosa il parco è comunque protetto dagli alberi."],
+  rain:{t:"Hotel e coccole",sub:"Aspetta la schiarita per la sera.",d:"Se piove, resta in camera; esci solo se smette per lo show delle 18:30."},
+  alt:{t:"Se è affollato",d:"Spostati ai Jardines de Puerta Oscura, ai piedi dell’Alcazaba."},map:"Parque de Málaga"},
+ {t:"18:30",c:"sun",i:"🎶",title:"Natividad de Luz e concerti",sub:"Show di luci e musica natalizia in centro.",
+  desc:"Alle 18:30, 20:30 e 22:00 lo spettacolo di luci e suoni su Calle Marqués de Larios. Il 25 in Plaza de la Constitución c’è musica dal vivo (19:00 e 20:30).",
+  tags:[["free","Gratis"],["baby","Rumore e folla"],["check","Verifica programma"]],
+  notes:["Per la piccola scegli il primo spettacolo delle 18:30.","Il programma può cambiare in caso di pioggia: controlla malaga.eu/navidad."],
+  rain:{t:"Cena in hotel o vicino",sub:"Eventi esterni a rischio con la pioggia.",d:"Se piove forte, spesso gli show saltano: cena presto e riposo."},
+  alt:{t:"Se salta lo show",d:"Passeggiata tra le luci e cena tranquilla."},map:"Plaza de la Constitución"}
+ ]},
+{d:26,wd:"Sab",title:"Alcazaba e centro storico",sub:"Mattina di storia, poi nanna e luci serali.",scene:"castle",hot:false,chips:["Giorno dopo Natale","Centro affollato"],
+ alert:{t:"Giorno dopo Natale",p:"Alcazaba e musei riaprono. Il centro è molto affollato, soprattutto nel pomeriggio: vai presto ai monumenti e rimanda mercatini e passeggiate."},
+ stops:[
+ {t:"09:15",c:"peach",i:"🏰",title:"Teatro Romano e Alcazaba",sub:"La fortezza moresca sopra la città.",
+  desc:"Dal tuo hotel sono circa 10 minuti a piedi fino al Teatro Romano e all’ingresso dell’Alcazaba. Visita al Teatro Romano (gratis) e salita all’Alcazaba, fortezza dell’XI secolo con giardini, archi e viste sul porto. Orario invernale: dalle 9:00 alle 18:00, ultimo ingresso alle 17:00.",
+  tags:[["ticket","Alcazaba € 7 · con Gibralfaro € 10"],["book","Biglietti online"],["baby","Marsupio meglio"],["check","Gratuità bimba"]],
+  notes:["Percorso in salita con scalini e sassi: il marsupio è molto più comodo del passeggino.","Con vento forte Alcazaba e Gibralfaro possono chiudere (successo a febbraio 2026): controlla il sito ufficiale.","Verifica se la piccola entra gratis e se ci sono fasce orarie da prenotare."],
+  rain:{t:"Museo Picasso o MIMMA",sub:"Al coperto, con prenotazione.",d:"Museo Picasso Málaga (prenota online per evitare coda) oppure il Museo Interactivo de la Música (MIMMA), ideale per i più piccoli."},
+  alt:{t:"Se Alcazaba chiusa o esaurita",d:"Teatro Romano, Cattedrale e Calle Alcazabilla; poi MIMMA o Museo Carmen Thyssen."},map:"Alcazaba de Málaga"},
+ {t:"11:30",c:"sky",i:"⛰️",title:"Gibralfaro (facoltativo)",sub:"Panorama sul porto e sulla città.",
+  desc:"Il castello di Gibralfaro è molto in alto: la salita a piedi è ripida. Se la piccola è tranquilla, sali in bus EMT (linea 35 dal Paseo del Parque, verifica) e scendi a piedi.",
+  tags:[["ticket","Combinato € 10"],["baby","Salita ripida"],["check","Verifica linea bus"]],
+  notes:["Salta tranquillamente questa tappa se la piccola è stanca.","Il biglietto combinato conviene solo se visiti entrambi i monumenti."],
+  rain:{t:"Salta Gibralfaro",sub:"Con pioggia o nebbia la vista non c’è.",d:"Passeggiata nei Jardines de Puerta Oscura o caffè in centro."},
+  alt:{t:"Se non sali",d:"Passeggiata sul lungomare e Muelle Uno."},map:"Castillo de Gibralfaro"},
+ {t:"13:00",c:"peach",i:"🥘",title:"Pranzo al Mercado de Atarazanas",sub:"Mercato coperto con bar e tapas.",
+  desc:"A 4 minuti a piedi dall’hotel: il mercato storico di Málaga con banchi di pesce, frutta e bar per tapas: vivace e colorato. Si pranza in piedi o su sgabelli, quindi ci vuole pazienza con la piccola.",
+  tags:[["free","Ingresso libero"],["baby","Passeggino difficile"],["check","Chiude presto"]],
+  notes:["Il mercato è soprattutto mattutino: arriva entro le 14:00.","Il sabato è molto affollato; alcuni bar sono piccoli e senza seggioloni."],
+  rain:{t:"Pranzo coperto al mercato",sub:"Il mercato è al coperto.",d:"Con pioggia il mercato è una buona scelta."},
+  alt:{t:"Se è troppo pieno",d:"Ristorante in Calle Granada o nel quartiere Soho con tavoli e seggioloni."},map:"Mercado de Atarazanas"},
+ {t:"14:30",c:"lilac",i:"😴",title:"Nanna in hotel",sub:"Pausa lunga prima della sera.",desc:"L’hotel è vicino: rientri a piedi in pochi minuti per il riposo della piccola.",tags:[["baby","Nanna"]],notes:[],map:null},
+ {t:"17:00",c:"mint",i:"⛲",title:"Plaza de la Merced",sub:"Piazza ampia dove la piccola cammina libera.",
+  desc:"Piazza dedicata a Picasso (casa natale e statua) circondata da bar e panchine. Spazio per camminare in sicurezza, lontano dal traffico.",
+  tags:[["free","Gratis"],["baby","Spazio per camminare"]],
+  notes:["Qui vicino, la Casa Natal de Picasso (a pagamento) è interessante ma non adatta a una piccola di 18 mesi."],
+  rain:{t:"Merenda al coperto",sub:"Caffetteria o dolceria vicina.",d:"Con pioggia, cioccolata calda o merenda in un caffè del centro."},
+  alt:{t:"Se piove forte",d:"Hotel e cena anticipata."},map:"Plaza de la Merced"},
+ {t:"18:30",c:"sun",i:"✨",title:"Natividad de Luz su Calle Larios",sub:"Show di luci e suoni alle 18:30.",
+  desc:"Lo spettacolo di luci e suoni sulla via principale: scegli la replica delle 18:30 per rispettare l’orario della cena.",
+  tags:[["free","Gratis"],["baby","Rumore e folla"]],
+  notes:["Replica alle 18:30, 20:30 e 22:00 tutti i giorni tranne 24 e 31."],
+  rain:{t:"Cena e riposo",sub:"Eventi esterni a rischio con la pioggia.",d:"Se piove forte, spesso lo show salta."},
+  alt:{t:"Se salta lo show",d:"Passeggiata tra le luci e cena tranquilla."},map:"Calle Marqués de Larios"}
+ ]},
+{d:27,wd:"Dom",title:"SEA LIFE Benalmádena",sub:"Acquario al coperto e pranzo al porto turistico, in treno.",scene:"cave",hot:false,chips:["Domenica","Gita in treno","Tutto al coperto"],
+ alert:{t:"Domenica",p:"Negozi chiusi e meno corse di treni e bus. L’acquario è al coperto, quindi funziona anche con la pioggia. Controlla gli orari dei treni sull’app Renfe prima di uscire."},
+ stops:[
+ {t:"09:30",c:"sky",i:"🚆",title:"Treno C1 per Benalmádena",sub:"Da Centro-Alameda, circa 30–35 minuti.",
+  desc:"Dall’hotel cammini circa 10 minuti fino a Málaga Centro-Alameda e prendi la Cercanías C1 in direzione Fuengirola, scendendo a Benalmádena-Arroyo de la Miel (circa 30–35 minuti). Da lì al porto turistico (Puerto Marina) servono ancora circa 8–10 minuti di taxi.",
+  tags:[["ticket","≈ € 3 a testa"],["check","Orari domenicali"],["baby","Passeggino ok"]],
+  notes:["Controlla gli orari sull’app Renfe: la domenica i treni sono meno frequenti.","La piccola di solito viaggia gratis sotto i 4 anni (verifica).","Dalla stazione al porto una fonte indica circa 20 minuti a piedi lungo la strada statale: con la piccola meglio il taxi."],
+  alt:{t:"Se salta il treno",d:"Bus interurbano Málaga–Benalmádena (verifica gli orari) oppure taxi diretto, circa 40–50 €."},map:"Estación Málaga Centro-Alameda"},
+ {t:"11:00",c:"sky",i:"🦈",title:"SEA LIFE Benalmádena",sub:"Squali, razze, lontre e pinguini al coperto.",
+  desc:"Acquario nel porto turistico con oltre 5.000 animali: un tunnel con squali e razze, il regno dei cavallucci marini, le lontre e i pinguini blu. Percorso al coperto, con luci soffuse e vasche a misura di bambino. La visita dura 1–2 ore.",
+  tags:[["ticket","≈ € 21 adulti · online da ≈ € 16,50"],["book","Biglietti online"],["baby","Gratis i più piccoli"],["check","Orari 11:00–18:45"]],
+  notes:["Orario invernale: 11:00–18:45, ultimo ingresso alle 18:00; chiuso il 25 dicembre (verifica).","Il sito ufficiale indica ingresso gratuito sotto i 2 anni, altre fonti sotto i 3: porta un documento con la data di nascita della piccola.","Cibo e bevande non sono ammessi all’interno. Una fonte indica che il biglietto vale tutto il giorno e si può uscire e rientrare: chiedi alla cassa.","Verifica all’ingresso se è meglio il passeggino o il marsupio.","Il biglietto online non è un fast pass: arriva comunque presto."],
+  rain:{t:"SEA LIFE, tutto al coperto",sub:"Con la pioggia è la scelta giusta.",d:"Il percorso è al coperto: con la pioggia vai lo stesso. Porta solo un k-way per il tratto dalla stazione al porto."},
+  alt:{t:"Se esaurito o chiuso",d:"Bioparc Fuengirola (altra fermata della C1, circa 15 minuti più avanti), oppure passeggiata al porto turistico e visita al Mariposario di Benalmádena (verifica gli orari)."},map:"SEA LIFE Benalmádena"},
+ {t:"13:00",c:"peach",i:"🍽️",title:"Pranzo al Puerto Marina",sub:"Ristoranti sul mare, a pochi passi dall’acquario.",
+  desc:"Il porto turistico ha molti ristoranti con terrazze sul mare e menù per bambini. Con la piccola scegli un locale con seggioloni e, se il tempo è incerto, con una sala interna.",
+  tags:[["book","Prenota la domenica"],["baby","Seggioloni diffusi"]],
+  notes:["La domenica i ristoranti vicino al mare si riempiono: prenota o arriva prima delle 13:30.","Se il biglietto permette di uscire e rientrare, puoi anche pranzare a metà visita (verifica alla cassa)."],
+  rain:{t:"Pranzo con sala interna",sub:"Scegli un locale con sala chiusa.",d:"Con la pioggia scegli un ristorante con sala interna o con terrazza coperta."},
+  alt:{t:"Se tutto pieno",d:"Panino da asporto e pausa in un caffè del porto; oppure rientro in treno e pranzo a Málaga."},map:"Puerto Marina Benalmádena restaurantes"},
+ {t:"14:30",c:"mint",i:"⛵",title:"Passeggiata al porto",sub:"Pontili, barche e spazio per camminare.",
+  desc:"Dopo pranzo, giro tra i pontili e le terrazze del porto turistico: la piccola può camminare libera, lontano dalle auto. Nelle vicinanze c’è anche il Mariposario (casa delle farfalle), a pagamento.",
+  tags:[["free","Gratis"],["baby","Passeggino ok"],["check","Mariposario: verifica"]],
+  notes:["Il porto è piano e pedonale: ideale per far camminare la piccola.","Controlla orari e prezzi del Mariposario prima di andarci."],
+  rain:{t:"Rientro in hotel",sub:"Nanna e relax al caldo.",d:"Con la pioggia rientra presto in hotel per il riposo della piccola."},
+  alt:{t:"Se fa freddo",d:"Caffè o gelateria sul porto, poi rientro."},map:"Puerto Marina Benalmádena"},
+ {t:"15:30",c:"lilac",i:"🚆",title:"Rientro e nanna in treno",sub:"Il ritorno coincide con il sonnellino.",
+  desc:"Taxi fino alla stazione di Arroyo de la Miel, poi C1 fino a Málaga Centro-Alameda (circa 30–35 minuti) e circa 10 minuti a piedi fino all’hotel.",
+  tags:[["check","Orari domenicali"]],
+  notes:["Segna l’orario dell’ultimo treno utile prima di partire."],map:null},
+ {t:"18:30",c:"sun",i:"🍕",title:"Cena tranquilla in centro",sub:"Serata libera, senza programmi.",
+  desc:"Cena in uno dei locali del centro; se la piccola regge, puoi vedere lo show delle 20:30 su Calle Larios.",
+  tags:[["baby","Serata libera"]],
+  notes:["Domenica sera molti ristoranti chiudono presto: scegli prima dove cenare."],
+  alt:{t:"Alternativa culturale",d:"Il Museo Carmen Thyssen è gratuito la domenica dalle 16:00 (orari 2025, verifica per quest’anno)."},map:"restaurante centro Málaga"}
+ ]},
+{d:28,wd:"Lun",title:"Málaga senza fretta",sub:"Soho, Pompidou e tramonto al porto, tutto vicino all’hotel.",scene:"zoo",hot:false,chips:["Lunedì","Pompidou aperto"],
+ alert:{t:"Lunedì",p:"Molti musei chiudono di lunedì (a Málaga il Carmen Thyssen, a Córdoba la Sinagoga e il Palacio de Viana). Il Centre Pompidou invece è aperto. Per questo la gita a Córdoba è domani."},
+ stops:[
+ {t:"10:00",c:"lilac",i:"🎨",title:"Soho e murales",sub:"Street art a due passi dall’hotel.",
+  desc:"Passeggiata nel quartiere Soho (Barrio de las Artes), a pochi minuti dall’hotel, tra murales giganti di artisti internazionali, piccoli caffè e piazze dove la piccola può camminare.",
+  tags:[["free","Gratis"],["baby","Passeggino ok"]],
+  notes:["Le strade sono in gran parte piane e pedonali.","Perfetto per un giro tranquillo dopo la colazione."],
+  rain:{t:"Colazione lunga in un caffè",sub:"Poi Pompidou appena smette.",d:"Con la pioggia fai colazione con calma e anticipa il Pompidou."},
+  alt:{t:"Se piove forte o è freddo",d:"Parque de Málaga, più riparato dagli alberi."},map:"Soho Málaga"},
+ {t:"11:30",c:"sky",i:"🧊",title:"Centre Pompidou Málaga",sub:"Il Cubo colorato sul porto.",
+  desc:"Il museo si riconosce dal grande cubo di vetro colorato sul Muelle Uno. Arte moderna e contemporanea in spazi luminosi: visita breve di circa un’ora, anche solo per il Cubo e gli ambienti colorati.",
+  tags:[["ticket","≈ € 9 adulti (verifica)"],["check","Chiuso il martedì"],["baby","Gratuità minori: verifica"]],
+  notes:["Il Pompidou è di solito chiuso il martedì: oggi (lunedì) è aperto, verifica gli orari.","Verifica se la piccola entra gratis e se serve prenotare online."],
+  rain:{t:"Pompidou, tutto al coperto",sub:"Con la pioggia diventa il programma principale.",d:"Il museo è tutto al coperto: se piove, è il piano giusto."},
+  alt:{t:"Se chiuso o troppa coda",d:"Museo Picasso Málaga (prenota online) oppure MIMMA, il museo musicale interattivo."},map:"Centre Pompidou Málaga"},
+ {t:"13:15",c:"peach",i:"🥘",title:"Pranzo in Calle Granada",sub:"Vie pedonali con tavoli all’aperto.",
+  desc:"Tra Plaza de la Merced e la Cattedrale ci sono molti locali di tapas con tavoli all’aperto: scegline uno con seggiolone.",
+  tags:[["baby","Seggioloni diffusi"],["check","Verifica apertura lunedì"]],
+  notes:["Il lunedì alcuni locali possono essere chiusi: usa il filtro “aperto ora” su Maps."],
+  rain:{t:"Pranzo con sala interna",sub:"Scegli un locale coperto.",d:"Con la pioggia scegli un locale con sala interna."},
+  alt:{t:"Se tutto pieno",d:"Mercado de Atarazanas (aperto fino alle 14:00), a 4 minuti a piedi dall’hotel."},map:"Calle Granada Málaga"},
+ {t:"14:45",c:"lilac",i:"😴",title:"Nanna in hotel",sub:"Pausa lunga prima della sera.",desc:"L’hotel è vicino: rientri a piedi in pochi minuti per il riposo della piccola.",tags:[["baby","Nanna"]],notes:[],map:null},
+ {t:"17:00",c:"sun",i:"🌅",title:"Paseo de la Farola e tramonto",sub:"Passeggiata piana fino al faro.",
+  desc:"Dal Muelle Uno prosegui lungo il Paseo de la Farola fino al faro: percorso piano, ideale col passeggino, con vista sul porto e sull’Alcazaba illuminata. A fine dicembre il tramonto è intorno alle 18:00.",
+  tags:[["free","Gratis"],["baby","Passeggino ok"]],
+  notes:["Dall’hotel sono circa 25 minuti a piedi fino al faro: puoi ridurre il percorso fermandoti al Muelle Uno.","Porta uno strato in più: sul mare tira vento."],
+  rain:{t:"Merenda in un caffè",sub:"Aspetta la schiarita.",d:"Con la pioggia, merenda in un caffè in centro e cena anticipata."},
+  alt:{t:"Se fa troppo freddo",d:"Caffè sul porto e rientro anticipato."},map:"Faro de Málaga La Farola"},
+ {t:"19:30",c:"peach",i:"🥂",title:"Cena d’addio",sub:"Ultima cena a Málaga prima della gita.",
+  desc:"Cena in un locale tipico con tapas e pescaíto. Domani ci si alza presto per il treno: torna in hotel senza fare tardi.",
+  tags:[["book","Consigliata prenotazione"],["baby","Seggiolone"]],
+  notes:["Prepara oggi la borsa per la gita di domani: pappe, cambio e documenti."],
+  alt:{t:"Se non trovi tavolo",d:"Tapas in piedi in uno dei bar del centro."},map:"restaurante centro histórico"}
+ ]},
+{d:29,wd:"Mar",title:"Gita a Córdoba",sub:"Mezquita, Judería e Alcázar in una giornata, in treno.",scene:"garden",hot:false,chips:["Martedì","Treno alta velocità","Prenota i biglietti"],
+ alert:{t:"Giornata lunga",p:"Il treno impiega circa un’ora a tratta. Domani hai il volo alle 11:30: rientra a Málaga entro cena e controlla l’ultimo treno di ritorno. Con pioggia forte: Mezquita, Alcázar e Palacio de Viana, oppure resta a Málaga con Museo Picasso e MIMMA."},
+ stops:[
+ {t:"08:45",c:"sky",i:"🚆",title:"Treno alta velocità per Córdoba",sub:"Da María Zambrano, circa 1 ora.",
+  desc:"La stazione María Zambrano è a circa 20–25 minuti a piedi dall’hotel: con la piccola conviene il taxi (circa 5 minuti). I treni diretti per Córdoba (AVE, Avant e altre compagnie) impiegano da meno di un’ora a circa un’ora e mezza.",
+  tags:[["ticket","≈ € 10–40 a tratta"],["book","Prenota ora"],["check","Verifica orari"],["baby","Gratis sotto i 4 anni? (verifica)"]],
+  notes:["Prenota subito: i prezzi salgono avvicinandosi alla data e a fine dicembre c’è molta richiesta.","Scegli l’andata verso le 8:30–9:00 e il ritorno tra le 18:00 e le 19:30, controllando l’ultimo treno.","Dalla stazione di Córdoba al centro: circa 20 minuti a piedi oppure taxi/bus di pochi minuti."],
+  alt:{t:"Se i treni sono pieni",d:"Bus ALSA da Málaga a Córdoba (circa 2 ore, spesso più economico)."},map:"Estación María Zambrano"},
+ {t:"10:30",c:"peach",i:"🕌",title:"Mezquita-Catedral",sub:"La moschea con la foresta di archi bicolori.",
+  desc:"Il monumento simbolo di Córdoba: la sala delle colonne con gli archi rossi e bianchi, il mihrab, la cattedrale rinascimentale al centro e il Patio de los Naranjos. La visita dura 1–1,5 ore.",
+  tags:[["ticket","≈ € 11–13 adulti"],["book","Biglietti online"],["baby","Gratis i più piccoli"],["check","Orari invernali"]],
+  notes:["Orario invernale indicativo: 8:30–18:00 da lunedì a sabato (verifica sul sito ufficiale).","Durante le messe alcune zone sono chiuse ai turisti.","I bimbi piccoli di solito entrano gratis: verifica.","Chiedi all’ingresso se il passeggino è consentito, altrimenti usa il marsupio."],
+  rain:{t:"Mezquita, al coperto",sub:"Con la pioggia è un ottimo piano.",d:"La visita è quasi tutta al coperto: se piove, parti da qui."},
+  alt:{t:"Se esaurito o chiuso",d:"Iglesias Fernandinas, Baños Califales e Plaza de la Corredera."},map:"Mezquita-Catedral de Córdoba"},
+ {t:"12:30",c:"mint",i:"🏘️",title:"Judería e Calleja de las Flores",sub:"Vicoli bianchi, fiori e botteghe.",
+  desc:"Passeggiata nel quartiere ebraico: la Calleja de las Flores, la Sinagoga (ingresso simbolico), il Zoco e piccole piazze. Le strade sono strette e in parte con ciottoli.",
+  tags:[["free","Gratis"],["baby","Meglio il marsupio"],["check","Sinagoga chiusa il lunedì"]],
+  notes:["La Sinagoga è piccola: verifica orari e prezzo prima di andarci.","I ciottoli sono scomodi col passeggino."],
+  rain:{t:"Palacio de Viana",sub:"Casa-museo con patii, aperta di martedì.",d:"Il Palacio de Viana è un palazzo con patii e giardini, in parte al coperto. Secondo gli orari di dicembre è aperto da martedì a venerdì (verifica)."},
+  alt:{t:"Se troppo affollato",d:"Plaza de las Tendillas e vie commerciali vicine."},map:"Calleja de las Flores Córdoba"},
+ {t:"13:30",c:"sun",i:"🍽️",title:"Pranzo cordobese",sub:"Salmorejo, tortilla e flamenquín.",
+  desc:"Pranzo in un locale tipico della Judería o di Plaza de la Corredera. Per la piccola: salmorejo (crema fredda di pomodoro), tortilla, croquetas o un pezzetto di flamenquín (involtino fritto).",
+  tags:[["book","Prenota se puoi"],["baby","Salmorejo e tortilla"]],
+  notes:["Il martedì molti locali sono aperti, ma quelli più famosi si riempiono: prenota o arriva presto.","Chiedi il seggiolone e acqua senza ghiaccio per la piccola."],
+  rain:{t:"Pranzo con sala interna",sub:"Scegli un locale coperto.",d:"Con la pioggia scegli un locale con sala interna."},
+  alt:{t:"Se tutto pieno",d:"Mercado Victoria (gastro-mercato al coperto, verifica orari)."},map:"restaurantes Judería Córdoba"},
+ {t:"15:00",c:"peach",i:"🏰",title:"Alcázar de los Reyes Cristianos",sub:"Giardini con fontane e torri.",
+  desc:"Fortezza dei re cattolici con giardini a terrazze, peschiere e fontane, con vista dalle torri. Gli spazi esterni sono piani e adatti alla piccola.",
+  tags:[["ticket","≈ € 5 adulti"],["baby","Gratis sotto i 14 anni"],["check","Chiuso il lunedì"]],
+  notes:["Aperto di martedì; chiuso il lunedì (verifica).","Le scale delle torri vanno fatte col marsupio.","Il programma ufficiale indica ingresso gratuito per i minori di 14 anni: verifica."],
+  rain:{t:"Mercado Victoria",sub:"Gastro-mercato al coperto.",d:"Con la pioggia merenda e pausa al Mercado Victoria (verifica orari), poi eventuale Alcázar."},
+  alt:{t:"Se chiuso",d:"Passeggiata lungo il Guadalquivir e Torre de la Calahorra."},map:"Alcázar de los Reyes Cristianos Córdoba"},
+ {t:"16:45",c:"sky",i:"🌉",title:"Puente Romano e tramonto",sub:"Il ponte romano sul Guadalquivir.",
+  desc:"Passeggiata sul Puente Romano con vista sulla Mezquita e sul fiume. A fine dicembre il tramonto è verso le 18:00.",
+  tags:[["free","Gratis"],["baby","Passeggino ok"]],
+  notes:["Il ponte è in parte pedonale e con ciottoli: attenzione alle ruote del passeggino."],
+  rain:{t:"Caffè al coperto",sub:"Pausa prima del treno.",d:"Con la pioggia, merenda in un caffè e poi verso la stazione."},
+  alt:{t:"Se salta",d:"Plaza de la Corredera e vie vicine."},map:"Puente Romano Córdoba"},
+ {t:"18:15",c:"lilac",i:"🚆",title:"Rientro a Málaga",sub:"Treno serale, con nanna in viaggio.",
+  desc:"Taxi o bus fino alla stazione di Córdoba (circa 5 minuti), poi treno diretto per Málaga María Zambrano. Prenota il ritorno insieme all’andata e controlla l’ultimo treno.",
+  tags:[["book","Prenota il ritorno"],["check","Ultimo treno"]],
+  notes:["A Málaga prendi il taxi dalla stazione fino all’hotel (circa 5 minuti).","Cena leggera: la piccola probabilmente dorme in treno."],map:"Estación de Córdoba"}
+ ]},
+{d:30,wd:"Mer",title:"Partenza",sub:"Volo alle 11:30: mattina corta, aeroporto con calma.",scene:"plane",hot:false,chips:["Volo 11:30","In aeroporto entro le 9:30"],
+ alert:{t:"Giorno di volo",p:"Sveglia presto: colazione, valigie e check-out in tempo. Con una bimba di 18 mesi conviene arrivare in aeroporto circa due ore prima."},
+ stops:[
+ {t:"07:30",c:"sun",i:"🧳",title:"Sveglia, colazione e check-out",sub:"Documenti pronti e valigie chiuse.",
+  desc:"Controlla documenti di tutti (anche della piccola), caricabatterie e pappe per il viaggio. Colazione tranquilla e check-out.",
+  tags:[["check","Documento valido per la piccola"],["baby","Snack e pappe"]],
+  notes:["La piccola ha bisogno del proprio documento: carta d’identità valida per l’espatrio o passaporto.","Pappe e latte per bambini sono esenti dai limiti sui liquidi, ma possono essere controllati."],
+  alt:{t:"Se sei in ritardo",d:"Taxi diretto in aeroporto (circa 20–25 €)."},map:null},
+ {t:"08:30",c:"sky",i:"🚆",title:"Treno C1 per l’aeroporto",sub:"Circa 12–15 minuti dal centro.",
+  desc:"Dal tuo hotel cammini circa 10 minuti fino a Málaga Centro-Alameda, da dove la Cercanías C1 arriva all’aeroporto in circa 15 minuti, con treni ogni 20 minuti.",
+  tags:[["ticket","≈ € 2 a testa"],["baby","Passeggino ok"],["check","Primi treni"]],
+  notes:["Esci dall’hotel verso le 8:10 per il treno delle 8:30 circa; in aeroporto entro le 9:30.","Con valigie e passeggino il taxi dall’hotel costa poco e ti evita la camminata."],
+  alt:{t:"Se salta il treno",d:"Taxi (20–25 €, chiedi il prezzo prima) o bus aeroporto–centro."},map:"Aeropuerto de Málaga"},
+ {t:"09:30",c:"lilac",i:"✈️",title:"Check-in e imbarco",sub:"Volo alle 11:30.",
+  desc:"Check-in e controlli di sicurezza con la piccola; il passeggino si può portare fino all’imbarco.",
+  tags:[["baby","Passeggino al gate"]],
+  notes:["Chiedi l’imbarco prioritario per famiglie con bambini piccoli."],
+  alt:{t:"Se il volo è in ritardo",d:"Area giochi e caffetteria nell’area partenze."},map:"Aeropuerto de Málaga"}
+ ]}
+];
+
+const BOOK=[
+ {g:"Subito, prima di Natale",items:[
+  {id:"b1",t:"Cena di Nochebuena (24 dic, ore 19:30)",w:"La vigilia molti locali sono pieni o chiusi.",day:24},
+  {id:"b2",t:"Pranzo di Natale (25 dic)",w:"Pochi aperti: prenota con seggiolone.",day:25},
+  {id:"b3",t:"Hotel: culla e seggiolone",w:"Chiedi anche se la colazione è servita il 25.",day:24},
+  {id:"b11",t:"Treni per Córdoba, andata e ritorno (29 dic)",w:"I prezzi salgono avvicinandosi alla data: controlla anche l’ultimo treno di ritorno.",day:29}]},
+ {g:"Qualche giorno prima",items:[
+  {id:"b4",t:"Biglietti SEA LIFE Benalmádena (27 dic)",w:"Acquistali online: costano meno.",day:27},
+  {id:"b5",t:"Biglietti Mezquita-Catedral di Córdoba (29 dic)",w:"Prenota online una fascia oraria.",day:29},
+  {id:"b6",t:"Alcazaba (26 dic)",w:"Biglietto online per evitare la coda.",day:26},
+  {id:"b7",t:"Orari treni della domenica (27 dic)",w:"Renfe: la domenica e nei festivi ci sono meno corse.",day:27}]},
+ {g:"Facoltativi",items:[
+  {id:"b8",t:"Museo Picasso (piano pioggia)",w:"Biglietto online solo se piove.",day:26},
+  {id:"b13",t:"Pranzo a Córdoba (29 dic)",w:"Prenota un tavolo vicino alla Mezquita.",day:29},
+  {id:"b10",t:"Cena d’addio (28 dic)",w:"Prenota un posto con seggiolone.",day:28}]}
+];
+
+/* ---------- Stato ---------- */
+const state={tab:"days",day:24,rain:false,done:{},open:{},q:"",notes:{}};
+try{const s=JSON.parse(localStorage.getItem("mlg")||"{}");state.rain=!!s.rain;state.done=s.done||{};state.notes=s.notes||{};}catch(e){}
+function save(){try{localStorage.setItem("mlg",JSON.stringify({rain:state.rain,done:state.done,notes:state.notes}))}catch(e){}}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("show"),2200)}
+
+function route(){
+  const h=location.hash.slice(1);
+  const m=h.match(/^giorno-(2[4-9]|30)$/);
+  if(m){state.tab="days";state.day=+m[1]}
+  else if(["prenota","piccola","info"].includes(h)){state.tab=h}
+  else{state.tab="days"}
+  render();
+}
+function go(h){if(location.hash==="#"+h){route()}else{location.hash=h}}
+function init(){
+  const n=new Date();
+  if(n.getFullYear()===2026&&n.getMonth()===11&&n.getDate()>=24&&n.getDate()<=30)state.day=n.getDate();
+  window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0)});
+  route();
+}
+
+/* ---------- Render ---------- */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+const chevron=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>`;
+const check=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>`;
+const searchIc=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>`;
+
+function stopHTML(day,s,i){
+  const id=day.d+"-"+i;
+  const usesRain=state.rain&&s.rain;
+  const open=!!state.open[id];
+  const done=!!state.done[id];
+  const title=usesRain?s.rain.t:s.title;
+  const sub=usesRain?s.rain.sub:s.sub;
+  const icon=usesRain?"☂️":s.i;
+  const col=usesRain?"sky":s.c;
+  const tags=(usesRain?[["free","Piano pioggia"]]:s.tags||[]).map(([k,l])=>`<span class="tag ${k}">${l}</span>`).join("");
+  let more="";
+  if(open){
+    const notes=(s.notes||[]).length?`<ul class="notes">${s.notes.map(n=>`<li>${n}</li>`).join("")}</ul>`:"";
+    const desc=usesRain?s.rain.d:s.desc;
+    more=`<div class="more" id="m-${id}"><p>${desc}</p>${usesRain?`<div class="box b-orig"><b>Programma originale</b>${s.title}</div>`:""}${notes}`
+      +(!usesRain&&s.rain?`<div class="box b-rain"><b>☂️ Se piove: ${s.rain.t}</b>${s.rain.d}</div>`:"")
+      +(s.alt?`<div class="box b-alt"><b>Se non è disponibile: ${s.alt.t}</b>${s.alt.d}</div>`:"")
+      +`<div class="acts">${s.map?`<a class="btn" href="${mp(s.map)}" target="_blank" rel="noopener">Apri in Maps</a>`:""}<button class="btn ghost ${done?"on":""}" data-a="done" data-id="${id}">${done?"Fatto ✓":"Segna come fatto"}</button></div></div>`;
+  }
+  return `<li class="stop ${done?"done":""}"><div class="time">${s.t}</div><div class="card ${usesRain?"israin":""}"><button class="head" data-a="open" data-id="${id}" aria-expanded="${open}" aria-controls="m-${id}"><span class="tile ${col}" aria-hidden="true">${icon}</span><span class="htxt"><h3>${title}</h3><p>${sub}</p></span><span class="chev" aria-hidden="true">${chevron}</span></button><div class="tags">${tags}</div>${more}</div></li>`;
+}
+
+function searchResults(q){
+  const t=q.toLowerCase().trim();
+  if(!t)return"";
+  const out=[];
+  DAYS.forEach(d=>d.stops.forEach((s,i)=>{
+    const hay=[s.title,s.sub,s.desc,(s.notes||[]).join(" "),s.rain?s.rain.t+" "+s.rain.d:"",s.alt?s.alt.t+" "+s.alt.d:""].join(" ").toLowerCase();
+    if(hay.includes(t))out.push({d,s,id:d.d+"-"+i});
+  }));
+  if(!out.length)return `<div class="empty">Nessun risultato per “${q.replace(/[<>&]/g,"")}”.</div>`;
+  return `<div class="res">`+out.map(({d,s,id})=>`<button class="rbtn" data-a="jump" data-day="${d.d}" data-id="${id}"><span class="tile ${s.c}" aria-hidden="true">${s.i}</span><span><b>${s.title}</b><small>${d.wd} ${d.d} dic · ${s.t}</small></span></button>`).join("")+`</div>`;
+}
+
+function renderDays(){
+  const D=DAYS.find(x=>x.d===state.day);
+  const strip=DAYS.map(d=>`<button class="day${(state.notes[d.d]||"").trim()?" has-note":""}" data-a="day" data-v="${d.d}" aria-current="${d.d===state.day}" aria-label="${d.wd} ${d.d} dicembre${d.hot?", festivo":""}"><small>${d.wd}</small><b>${d.d}</b>${d.hot?"<i></i>":""}</button>`).join("");
+  const chips=D.chips.map((c,i)=>`<span class="chip ${i===0&&D.hot?"hot":""}">${c}</span>`).join("");
+  return `<div class="top"><div><h1>Málaga<br>in famiglia</h1><div class="pills"><span class="pill">24–30 dic 2026</span><span class="pill">Noi 3 · piccola 1,5 anni</span><span class="pill">Hotel: Casas de Campos</span></div></div><button class="theme" data-a="theme" aria-label="Cambia tema chiaro o scuro">◐</button></div>
+  <div class="hero">${scene("hero","h")}</div>
+  <label class="search">${searchIc}<input id="q" type="search" placeholder="Cerca un posto o un’idea" value="${state.q.replace(/"/g,"&quot;")}" autocomplete="off"></label>
+  <div id="res">${searchResults(state.q)}</div>
+  <div id="panel" ${state.q.trim()?"hidden":""}>
+  <div class="strip" role="tablist" aria-label="Giorni del viaggio">${strip}</div>
+  <div class="banner">${scene(D.scene,"d"+D.d)}</div>
+  <h2 class="dtitle">${D.title}</h2><p class="dsub">${D.sub}</p>
+  <div class="chips">${chips}</div>
+  ${state.rain?`<div class="raintag">☂️ Piano pioggia attivo: dove c’è un’alternativa al coperto la trovi in azzurro.</div>`:""}
+  <div class="alert"><span class="ic" aria-hidden="true">${D.hot?"🎄":"ℹ️"}</span><div><b>${D.alert.t}</b><p>${D.alert.p}</p></div></div>
+  <ol class="tl" style="list-style:none;margin:0;padding:0">${D.stops.map((s,i)=>stopHTML(D,s,i)).join("")}</ol>
+  <div class="panel notes-panel"><h3>Le mie note del ${D.d} dicembre</h3><textarea id="note" rows="4" placeholder="Prenotazioni, orari, idee, cose da non dimenticare…" aria-label="Note del ${D.d} dicembre">${esc(state.notes[D.d]||"")}</textarea><p class="hint" id="notehint">Le note restano salvate su questo dispositivo.</p></div>
+  </div>
+  <p class="foot">Orari e prezzi possono variare nelle feste: controlla sempre i siti ufficiali prima di muoverti.</p>`;
+}
+
+function renderBook(){
+  return `<div class="top"><div><h1>Da prenotare<br>e da verificare</h1></div></div>
+  <p class="lead">Le cose da sistemare, in ordine di urgenza. Spunta quello che hai già fatto.</p>`
+  +BOOK.map(g=>`<h2 class="sec">${g.g}</h2><div class="panel">${g.items.map(it=>`<div class="todo ${state.done[it.id]?"done":""}"><button class="chk" data-a="done" data-id="${it.id}" aria-label="Segna come fatto: ${it.t}" aria-pressed="${!!state.done[it.id]}">${check}</button><div><div class="tt">${it.t}</div><div class="ww">${it.w}</div><button class="go" data-a="jump" data-day="${it.day}">Vai al giorno ${it.day}</button></div></div>`).join("")}</div>`).join("");
+}
+
+function renderPiccola(){
+  const P=[
+   ["Ritmi e nanne","Le nanne sono il perno della giornata: pianifica una pausa in hotel tra le 13:30 e le 15:30. Le gite in treno (SEA LIFE e Córdoba) coincidono con il tragitto: sfruttalo per il sonnellino."],
+   ["Marsupio o passeggino","Il centro storico ha sassi e scalini. Per Alcazaba, Gibralfaro e i vicoli della Judería di Córdoba porta il marsupio; per mare, parchi e Muelle Uno il passeggino va benissimo (all’acquario verifica all’ingresso). Un passeggino leggero e chiudibile aiuta su bus e treni."],
+   ["Pasti e orari spagnoli","Si pranza tardi e si cena dopo le 20:30. Con una bimba di 18 mesi cerca locali turistici che servano già alle 19:30. Chiedi sempre se hanno il seggiolone e il menù per bambini."],
+   ["Cosa mangia","Croquetas, tortilla, pane con pomodoro, gazpacho e salmorejo sono adatti ai più piccoli. Nel pescaíto fritto attenzione alle lische e ai cibi troppo salati come il jamón."],
+   ["Clima e vestiti","A dicembre di giorno ci sono circa 12–18 °C, la sera 6–10 °C, con sole forte e vento. Vestiti a strati, cappellino e crema anche in inverno; porta un k-way leggero per la pioggia."],
+   ["Salute e documenti","Porta la Tessera Sanitaria (TEAM) di tutti e il documento valido per l’espatrio della piccola. Numero unico d’emergenza: 112. Cerca una “farmacia de guardia” per le urgenze notturne."],
+   ["Taxi e seggiolino","Chiedi sempre in anticipo se il taxi ha un seggiolino e non dare per scontate le esenzioni. Per tragitti extraurbani, un seggiolino leggero da viaggio è la soluzione più comoda."]
+  ];
+  return `<div class="top"><div><h1>Con la piccola<br>in viaggio</h1></div></div><p class="lead">Accorgimenti per una bimba di 18 mesi, in poche righe.</p>`+P.map(([h,p])=>`<div class="panel"><h3>${h}</h3><p>${p}</p></div>`).join("");
+}
+
+function renderInfo(){
+  const cal=[["24","Giovedì · Nochebuena. Negozi e supermercati chiudono presto. Niente show Natividad de Luz."],["25","Venerdì · Natale. Monumenti, musei e presepi chiusi. Aperti: spiagge, parchi."],["26","Sabato. Tutto riapre; centro molto affollato."],["27","Domenica. Negozi chiusi, meno treni e bus."],["28","Lunedì. Carmen Thyssen chiuso, Pompidou aperto."],["29","Martedì. Gita a Córdoba. Pompidou chiuso a Málaga."],["30","Mercoledì. Giorno di volo."]];
+  return `<div class="top"><div><h1>Info utili</h1></div></div>
+  <div class="panel"><h3>Il tuo hotel: Calle Casas de Campos</h3><p>Sei in pieno centro, tra Alameda Principal e il quartiere Soho. Tempi a piedi indicativi:</p><ul><li>Mercado de Atarazanas: circa 4 minuti.</li><li>Calle Larios e Plaza de la Constitución: circa 5–8 minuti.</li><li>Muelle Uno e porto: circa 10 minuti.</li><li>Teatro Romano e Alcazaba: circa 10 minuti.</li><li>Stazione Centro-Alameda (treni C1): circa 8–10 minuti.</li><li>Spiaggia della Malagueta: circa 25 minuti.</li><li>María Zambrano (treni per Córdoba): circa 20–25 minuti, meglio il taxi.</li></ul></div>
+  <div class="panel"><h3>Calendario delle feste</h3><div class="cal">${cal.map(([d,t])=>`<b>${d}</b><span>${t}</span>`).join("")}</div></div>
+  <div class="panel"><h3>Trasporti</h3><ul><li>Aeroporto: treno Cercanías C1 da Centro-Alameda (8–10 minuti a piedi dall’hotel), circa 15 minuti, ogni ~20 minuti.</li><li>SEA LIFE Benalmádena: treno C1 da Centro-Alameda fino ad Arroyo de la Miel (circa 30–35 minuti), poi taxi fino al porto.</li><li>Córdoba: treno alta velocità da María Zambrano, circa 1 ora (taxi dall’hotel, 5 minuti).</li><li>In città: bus EMT e taxi; il centro si gira a piedi.</li></ul></div>
+  <div class="panel"><h3>Numeri utili</h3><ul><li>Emergenze: 112.</li><li>Farmacie: cerca “farmacia de guardia” su Maps.</li></ul></div>
+  <div class="panel"><h3>Fonti</h3><p>Ayuntamiento de Málaga (programma di Natale 2026–27), sito ufficiale di Alcazaba e Gibralfaro, comunicati stampa dei musei. Alcuni orari sono quelli degli anni scorsi: dove è scritto “verifica”, controlla prima di muoverti.</p></div>`;
+}
+
+function render(){
+  const app=document.getElementById("app");
+  app.innerHTML = state.tab==="days"?renderDays():state.tab==="prenota"?renderBook():state.tab==="piccola"?renderPiccola():renderInfo();
+  ["days","prenota","piccola","info"].forEach(k=>{const b=document.getElementById("n-"+k);if(b)b.setAttribute("aria-current",k===state.tab?"page":"false")});
+  document.getElementById("fab").setAttribute("aria-pressed",state.rain);
+  const nt=document.getElementById("note");
+  if(nt)nt.addEventListener("input",()=>{const d=state.day;state.notes[d]=nt.value;save();const b=document.querySelector('.day[data-v="'+d+'"]');if(b)b.classList.toggle("has-note",!!nt.value.trim());const hh=document.getElementById("notehint");if(hh)hh.textContent="Salvato";});
+  const q=document.getElementById("q");
+  if(q)q.addEventListener("input",()=>{state.q=q.value;document.getElementById("res").innerHTML=searchResults(state.q);document.getElementById("panel").hidden=!!state.q.trim()});
+}
+
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-a]");if(!el)return;
+  const a=el.dataset.a;
+  if(a==="tab"){go(el.dataset.v==="days"?"giorno-"+state.day:el.dataset.v)}
+  else if(a==="day"){state.q="";go("giorno-"+el.dataset.v)}
+  else if(a==="open"){state.open[el.dataset.id]=!state.open[el.dataset.id];render()}
+  else if(a==="done"){state.done[el.dataset.id]=!state.done[el.dataset.id];save();render()}
+  else if(a==="rain"){state.rain=!state.rain;save();render();toast(state.rain?"Piano pioggia attivo":"Piano pioggia spento")}
+  else if(a==="jump"){state.q="";if(el.dataset.id)state.open[el.dataset.id]=true;go("giorno-"+el.dataset.day)}
+  else if(a==="theme"){const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark"}
+});
+init();
+</script>
+</body>
+</html>
